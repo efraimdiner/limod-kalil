@@ -2,7 +2,27 @@
 
 **עוזר הלימודים האישי שלך — סיכומים, פתרון מטלות, מבחני תרגול וכרטיסיות, מבוסס בינה מלאכותית.**
 
-תוכנה למחשב (Windows) שעוזרת לך ללמוד חכם יותר ולהיות סטודנט/ית מצטיין/ת.
+תוכנה למחשב (Windows ו-Mac) שעוזרת לך ללמוד חכם יותר ולהיות סטודנט/ית מצטיין/ת.
+
+---
+
+## 🇬🇧 In English
+
+**Limod Kalil** ("easy studying") is a desktop study assistant for Windows and macOS that I designed, built and ship on my own. Students add their course material (PDF, Word, PowerPoint, lecture recordings, photos of exercise sheets) and get summaries, step-by-step solutions, end-of-semester practice exams, flashcards and a course-aware tutor chat. The interface is fully in Hebrew (RTL).
+
+**How it works**
+
+- **Python backend** – a Flask server running locally on a free port, wrapped in a native window with pywebview.
+- **LLM integration** – Anthropic's Claude API with streamed responses (Server-Sent Events), prompt caching of course material, JSON-schema structured output for exams and flashcards, and image input for photographed exercises. Users can connect an API key or sign in with their own Claude subscription through the Claude Code CLI.
+- **Speech-to-text** – lecture recordings are transcribed locally on the CPU with faster-whisper (int8), so audio never leaves the computer.
+- **Document parsing** – text extraction from PDF, DOCX and PPTX (pypdf, python-docx, python-pptx).
+- **Usage meter** – token and cost tracking per model, shown in the sidebar.
+- **Local-first data** – courses and settings are stored as JSON in the user's app-data folder.
+- **Packaging & CI** – PyInstaller builds for Windows and macOS; a GitHub Actions workflow builds the macOS app on every push.
+
+**Stack:** Python · Flask · pywebview · Anthropic API · faster-whisper · pypdf · python-docx · python-pptx · PyInstaller · GitHub Actions · HTML/CSS/JavaScript
+
+The source code is kept in a private repository; this repository holds the public releases and screenshots. I'm happy to walk through the code on request.
 
 ---
 
